@@ -1,0 +1,70 @@
+{
+  "name": "mta-asset-tools",
+  "displayName": "MTA Asset Tools",
+  "description": "Compile and decompile Multi Theft Auto assets from the VS Code Explorer context menu.",
+  "version": "0.1.0",
+  "publisher": "idz-brenodanyel",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:mtaAssetTools.compile",
+    "onCommand:mtaAssetTools.decompile",
+    "onCommand:mtaAssetTools.process"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mtaAssetTools.compile",
+        "title": "Compile MTA Asset",
+        "category": "MTA Asset Tools",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "mtaAssetTools.decompile",
+        "title": "Decompile MTA Asset",
+        "category": "MTA Asset Tools",
+        "icon": "$(unlock)"
+      },
+      {
+        "command": "mtaAssetTools.process",
+        "title": "Compile/Decompile MTA Asset",
+        "category": "MTA Asset Tools",
+        "icon": "$(sync)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "mtaAssetTools.compile",
+          "when": "resourceScheme == file && resourceFilename =~ /^(?!.*_encrypted$).+/",
+          "group": "navigation@50"
+        },
+        {
+          "command": "mtaAssetTools.decompile",
+          "when": "resourceScheme == file && resourceFilename =~ /.*_encrypted$/",
+          "group": "navigation@50"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mtaAssetTools.process"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/processor.test.js"
+  },
+  "dependencies": {
+    "mta-tea": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.90.0"
+  }
+}
