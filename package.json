@@ -4,6 +4,9 @@
   "description": "Compile and decompile Multi Theft Auto assets from the VS Code Explorer context menu.",
   "version": "0.1.0",
   "publisher": "idz-brenodanyel",
+  "repository": {
+    "url": "https://github.com/brenodanyel/mta-asset-tools-vscode"
+  },
   "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
